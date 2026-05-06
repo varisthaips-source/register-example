@@ -1,0 +1,9 @@
+# runtime data — never publish
+data/
+
+# editor / agent state
+.claude/
+
+# logs
+*.log
+*.tmp

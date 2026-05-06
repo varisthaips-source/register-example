@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JOIN THE DROP ✦ ลงทะเบียน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b14;
+    --ink: #f4f1ea;
+    --muted: #b9b3c7;
+    --hot: #ff2e88;
+    --lime: #c4ff3d;
+    --aqua: #6df0ff;
+    --violet: #8b5cf6;
+    --card: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    overflow-x: hidden; position: relative;
+  }
+  .blob {
+    position: fixed; border-radius: 50%; filter: blur(90px);
+    opacity: 0.55; pointer-events: none; z-index: 0;
+    animation: float 16s ease-in-out infinite;
+  }
+  .blob.b1 { width: 520px; height: 520px; background: var(--hot); top: -120px; left: -120px; }
+  .blob.b2 { width: 460px; height: 460px; background: var(--aqua); top: 30%; right: -140px; animation-delay: -5s;}
+  .blob.b3 { width: 600px; height: 600px; background: var(--violet); bottom: -200px; left: 30%; animation-delay: -9s;}
+  .blob.b4 { width: 320px; height: 320px; background: var(--lime); top: 10%; left: 40%; opacity: 0.35; animation-delay: -12s;}
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.08); }
+    66% { transform: translate(-30px, 40px) scale(0.95); }
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    pointer-events: none; z-index: 1; mix-blend-mode: overlay;
+  }
+
+  .wrap { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 40px; }
+  .logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--lime); box-shadow: 0 0 24px var(--lime);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { transform: scale(1.4); opacity: 0.7; } }
+  .ticker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line);
+    padding: 8px 14px; border-radius: 999px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.04);
+  }
+  .ticker .live { color: var(--lime); }
+
+  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 28px; }
+    nav { padding-bottom: 24px; }
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--lime);
+    background: rgba(196,255,61,0.1);
+    border: 1px solid rgba(196,255,61,0.3);
+    padding: 6px 12px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: clamp(46px, 7vw, 84px);
+    line-height: 0.92; letter-spacing: -0.04em;
+    margin: 0 0 22px;
+  }
+  h1 .grad {
+    background: linear-gradient(120deg, var(--hot), var(--violet) 40%, var(--aqua));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h1 .strike { text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 6px;}
+  .lead { font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 520px; margin-bottom: 24px; }
+  .perks { display: flex; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  .chip {
+    padding: 8px 12px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(8px);
+  }
+  .chip .em { color: var(--aqua); }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid var(--line);
+    border-radius: 28px; padding: 36px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: -2px; border-radius: 30px;
+    background: conic-gradient(from 180deg, var(--hot), var(--aqua), var(--lime), var(--violet), var(--hot));
+    z-index: -1; opacity: 0.5; filter: blur(14px);
+  }
+  .card h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em;
+  }
+  .card .sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+
+  .form-alert {
+    display: none; margin-bottom: 18px; padding: 12px 14px;
+    background: rgba(255,46,136,0.1); border: 1px solid rgba(255,46,136,0.4);
+    border-radius: 12px; font-size: 13px; color: #ffb3cf; line-height: 1.5;
+  }
+  .form-alert.show { display: block; }
+  .form-alert .title {
+    font-weight: 700; color: var(--hot); margin-bottom: 2px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  .field { margin-bottom: 16px; position: relative; }
+  .field label {
+    display: block; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .field label .req { color: var(--hot); }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"] {
+    width: 100%; padding: 16px 18px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: var(--ink);
+    background: rgba(0,0,0,0.35); border: 1.5px solid var(--line);
+    border-radius: 14px; outline: none; transition: all 0.2s ease;
+  }
+  .field input::placeholder { color: rgba(185,179,199,0.5); }
+  .field input:hover { border-color: rgba(255,255,255,0.22); }
+  .field input:focus {
+    border-color: var(--lime); background: rgba(196,255,61,0.04);
+    box-shadow: 0 0 0 4px rgba(196,255,61,0.12);
+  }
+  .field.error input { border-color: var(--hot); box-shadow: 0 0 0 4px rgba(255,46,136,0.15); }
+  .err-msg {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--hot);
+    margin-top: 6px; min-height: 14px;
+  }
+
+  .photo-zone {
+    border: 1.5px dashed var(--line);
+    border-radius: 14px; background: rgba(0,0,0,0.3);
+    padding: 18px; text-align: center; transition: all 0.2s;
+  }
+  .photo-zone:hover, .photo-zone.drag {
+    border-color: var(--lime); background: rgba(196,255,61,0.06);
+  }
+  .photo-zone.has-file {
+    text-align: left; border-style: solid; border-color: var(--line);
+    background: rgba(0,0,0,0.4); padding: 12px;
+  }
+  .field.error .photo-zone { border-color: var(--hot); background: rgba(255,46,136,0.06); }
+
+  .photo-empty .icon {
+    width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--hot), var(--violet) 50%, var(--aqua));
+    display: flex; align-items: center; justify-content: center;
+    color: #0b0b14; box-shadow: 0 8px 24px rgba(139,92,246,0.4);
+  }
+  .photo-empty .label-text {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .photo-empty .sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--muted); margin-top: 4px;
+  }
+  .photo-actions { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .photo-btn {
+    appearance: none; cursor: pointer;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600;
+    padding: 9px 14px; border-radius: 999px; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .photo-btn:hover { border-color: var(--lime); color: var(--lime); background: rgba(196,255,61,0.06); }
+
+  .photo-preview { display: flex; align-items: center; gap: 12px; }
+  .photo-preview img {
+    width: 72px; height: 72px; object-fit: cover;
+    border-radius: 12px; border: 2px solid var(--lime);
+    box-shadow: 0 6px 18px rgba(196,255,61,0.3);
+  }
+  .photo-meta { flex: 1; min-width: 0; }
+  .photo-meta .name {
+    font-size: 14px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .photo-meta .size {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--muted); margin-top: 4px;
+  }
+  .photo-remove {
+    background: transparent; border: 1px solid var(--line); color: var(--muted);
+    cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
+    transition: all 0.15s; flex-shrink: 0; font-size: 18px;
+  }
+  .photo-remove:hover { color: var(--hot); border-color: var(--hot); }
+
+  .btn {
+    width: 100%; margin-top: 10px; padding: 18px 24px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 17px; letter-spacing: -0.01em;
+    color: #0b0b14; background: var(--lime);
+    border: none; border-radius: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    position: relative; overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 30px rgba(196,255,61,0.35);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(196,255,61,0.5); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn .arrow { transition: transform 0.2s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  .footnote {
+    text-align: center; margin-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+
+  .success { display: none; text-align: center; padding: 24px 8px; animation: pop 0.5s cubic-bezier(.2,1.4,.4,1); }
+  .success.show { display: block; }
+  .success .check {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--lime); color: #0b0b14;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 900; margin-bottom: 18px;
+    box-shadow: 0 0 0 12px rgba(196,255,61,0.15), 0 20px 50px rgba(196,255,61,0.4);
+  }
+  .success h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 32px; margin: 0 0 8px; letter-spacing: -0.02em;
+  }
+  .success p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+  .success .again {
+    background: transparent; color: var(--ink);
+    border: 1.5px solid var(--line);
+    padding: 10px 18px; border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .success .again:hover { border-color: var(--lime); color: var(--lime); }
+  @keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .marquee {
+    margin-top: 60px; overflow: hidden;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .marquee-track {
+    display: flex; gap: 40px; white-space: nowrap;
+    animation: scroll 32s linear infinite;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 32px; letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+  .marquee-track span .hl { color: var(--lime); }
+  .marquee-track span .hl2 { color: var(--hot); }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* camera modal */
+  .cam-modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(11,11,20,0.94); backdrop-filter: blur(14px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .cam-modal.show { display: flex; }
+  .cam-shell {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 22px; padding: 22px;
+    max-width: 640px; width: 100%;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .cam-shell::before {
+    content: ""; position: absolute; inset: -2px; border-radius: 24px;
+    background: conic-gradient(from 180deg, var(--hot), var(--aqua), var(--lime), var(--violet), var(--hot));
+    z-index: -1; opacity: 0.5; filter: blur(14px);
+  }
+  .cam-shell h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px; font-weight: 800;
+    margin: 0 0 14px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cam-shell h3 .pulse {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--hot); box-shadow: 0 0 16px var(--hot);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  .cam-stage {
+    position: relative; background: #000;
+    border-radius: 14px; overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cam-stage video, .cam-stage img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scaleX(-1);
+  }
+  .cam-stage .ring {
+    position: absolute; inset: 12px;
+    border: 2px dashed rgba(196,255,61,0.4);
+    border-radius: 10px; pointer-events: none;
+  }
+  .cam-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .cam-actions button {
+    flex: 1; min-width: 120px; padding: 14px 16px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;
+    border-radius: 12px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    transition: all 0.15s;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: var(--ink);
+  }
+  .cam-actions button:hover { border-color: var(--lime); color: var(--lime); }
+  .cam-actions button.primary {
+    background: var(--lime); color: #0b0b14; border-color: var(--lime);
+    box-shadow: 0 8px 20px rgba(196,255,61,0.3);
+  }
+  .cam-actions button.primary:hover {
+    color: #0b0b14; background: var(--lime);
+    box-shadow: 0 12px 30px rgba(196,255,61,0.5);
+    transform: translateY(-1px);
+  }
+  .cam-error {
+    margin-top: 12px; padding: 10px 12px;
+    background: rgba(255,46,136,0.1); border: 1px solid rgba(255,46,136,0.4);
+    border-radius: 10px; color: #ffb3cf;
+    font-size: 12px; line-height: 1.5;
+    display: none;
+  }
+  .cam-error.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="dot"></span> THE / DROP</div>
+      <div class="ticker"><span class="live">●</span> LIVE · กำลังเปิดรับสมัคร</div>
+    </nav>
+
+    <main class="grid">
+      <section>
+        <div class="eyebrow">✦ บัตรเชิญสำหรับคนกลุ่มแรก</div>
+        <h1>
+          ไม่ต้องรอ<br/>
+          <span class="grad">ใครบอก</span><br/>
+          ว่าคุณ<span class="strike">พร้อม</span>
+        </h1>
+        <p class="lead">
+          ลงชื่อเอาที่นั่งไว้ก่อน เราจะส่งลิงก์ลับ ของแถม และคิวพิเศษให้ทาง email + SMS เมื่อถึงเวลาเปิดตัว
+        </p>
+        <div class="perks">
+          <div class="chip"><span class="em">⚡</span> Early access</div>
+          <div class="chip"><span class="em">🎁</span> ของแถมจำนวนจำกัด</div>
+          <div class="chip"><span class="em">💌</span> ข่าวสารก่อนใคร</div>
+          <div class="chip"><span class="em">🤝</span> ไม่สแปม สัญญา</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <div id="form-view">
+            <h2>กรอก 4 ช่อง จองที่นั่ง</h2>
+            <p class="sub">ใช้เวลาไม่ถึง 1 นาที</p>
+
+            <div class="form-alert" id="form-alert">
+              <div class="title">ส่งไม่ผ่าน</div>
+              <div id="form-alert-msg"></div>
+            </div>
+
+            <form id="reg-form" novalidate>
+              <div class="field" data-field="name">
+                <label>ชื่อ <span class="req">*</span></label>
+                <input id="name" name="name" type="text" placeholder="เช่น มะปราง วงศ์เจริญ" autocomplete="name" required maxlength="80" />
+                <div class="err-msg"></div>
+              </div>
+
+              <div class="field" data-field="email">
+                <label>Email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="you@somewhere.cool" autocomplete="email" required maxlength="120" />
+                <div class="err-msg"></div>
+              </div>
+
+              <div class="field" data-field="phone">
+                <label>เบอร์โทร <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="09x xxx xxxx" autocomplete="tel" required maxlength="20" />
+                <div class="err-msg"></div>
+              </div>
+
+              <div class="field" data-field="photo">
+                <label>รูปถ่าย <span class="req">*</span></label>
+                <div class="photo-zone photo-empty" id="photo-zone">
+                  <div id="photo-empty-view">
+                    <div class="icon">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </div>
+                    <div class="label-text">เพิ่มรูปของคุณ</div>
+                    <div class="sub">JPG / PNG · ไม่เกิน 5 MB</div>
+                    <div class="photo-actions">
+                      <button type="button" class="photo-btn" id="btn-camera">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="4"/></svg>
+                        ถ่ายรูป
+                      </button>
+                      <button type="button" class="photo-btn" id="btn-upload">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        อัปโหลด
+                      </button>
+                    </div>
+                  </div>
+                  <div id="photo-preview-view" style="display:none">
+                    <div class="photo-preview">
+                      <img id="photo-img" alt="" />
+                      <div class="photo-meta">
+                        <div class="name" id="photo-name"></div>
+                        <div class="size" id="photo-size"></div>
+                      </div>
+                      <button type="button" class="photo-remove" id="photo-remove" aria-label="ลบรูป">×</button>
+                    </div>
+                  </div>
+                </div>
+                <input type="file" id="photo-file" accept="image/jpeg,image/png" style="display:none" />
+                <div class="err-msg"></div>
+              </div>
+
+              <button class="btn" type="submit" id="submit-btn">
+                <span>SECURE MY SPOT</span>
+                <span class="arrow">→</span>
+              </button>
+              <div class="footnote">การกดส่งถือว่ายอมรับว่าให้เราติดต่อกลับเรื่องนี้ได้</div>
+            </form>
+          </div>
+
+          <div class="success" id="success-view">
+            <div class="check">✓</div>
+            <h3>เจอกัน!</h3>
+            <p id="success-msg">เราเก็บที่นั่งให้แล้ว เช็ค email บ่อย ๆ นะ ✦</p>
+            <button class="again" id="again-btn">+ ลงทะเบียนคนอื่นต่อ</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>NO CAP <span class="hl">✦</span> REAL ONES ONLY <span class="hl2">✦</span> JOIN THE DROP <span class="hl">✦</span> IT'S GIVING ICONIC <span class="hl2">✦</span> NO CAP <span class="hl">✦</span> REAL ONES ONLY <span class="hl2">✦</span> JOIN THE DROP <span class="hl">✦</span> IT'S GIVING ICONIC <span class="hl2">✦</span></span>
+        <span aria-hidden="true">NO CAP <span class="hl">✦</span> REAL ONES ONLY <span class="hl2">✦</span> JOIN THE DROP <span class="hl">✦</span> IT'S GIVING ICONIC <span class="hl2">✦</span> NO CAP <span class="hl">✦</span> REAL ONES ONLY <span class="hl2">✦</span> JOIN THE DROP <span class="hl">✦</span> IT'S GIVING ICONIC <span class="hl2">✦</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- camera modal -->
+  <div class="cam-modal" id="cam-modal" aria-hidden="true">
+    <div class="cam-shell">
+      <h3><span class="pulse"></span> ถ่ายรูปจากกล้อง</h3>
+      <div class="cam-stage" id="cam-stage">
+        <video id="cam-video" autoplay playsinline muted></video>
+        <div class="ring"></div>
+      </div>
+      <div class="cam-error" id="cam-error"></div>
+      <div class="cam-actions" id="cam-actions-live">
+        <button type="button" class="primary" id="cam-capture">📸 ถ่าย</button>
+        <button type="button" id="cam-cancel">ยกเลิก</button>
+      </div>
+      <div class="cam-actions" id="cam-actions-review" style="display:none">
+        <button type="button" class="primary" id="cam-use">✓ ใช้รูปนี้</button>
+        <button type="button" id="cam-retake">↻ ถ่ายใหม่</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById('reg-form');
+  const formView = document.getElementById('form-view');
+  const successView = document.getElementById('success-view');
+  const submitBtn = document.getElementById('submit-btn');
+  const againBtn = document.getElementById('again-btn');
+  const formAlert = document.getElementById('form-alert');
+  const formAlertMsg = document.getElementById('form-alert-msg');
+
+  const photoZone = document.getElementById('photo-zone');
+  const emptyView = document.getElementById('photo-empty-view');
+  const previewView = document.getElementById('photo-preview-view');
+  const fileInput = document.getElementById('photo-file');
+  const photoImg = document.getElementById('photo-img');
+  const photoName = document.getElementById('photo-name');
+  const photoSize = document.getElementById('photo-size');
+  const photoRemove = document.getElementById('photo-remove');
+  let photoData = null;
+
+  const MAX_BYTES = 5 * 1024 * 1024;
+
+  function setError(name, msg) {
+    const f = form.querySelector('[data-field="' + name + '"]');
+    f.classList.toggle('error', !!msg);
+    f.querySelector('.err-msg').textContent = msg || '';
+  }
+  function showAlert(msg) { formAlertMsg.textContent = msg; formAlert.classList.add('show'); }
+  function hideAlert() { formAlert.classList.remove('show'); }
+
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1024 / 1024).toFixed(2) + ' MB';
+  }
+
+  function showPreview() {
+    if (!photoData) {
+      emptyView.style.display = '';
+      previewView.style.display = 'none';
+      photoZone.classList.remove('has-file');
+      photoZone.classList.add('photo-empty');
+      return;
+    }
+    photoImg.src = photoData.dataUrl;
+    photoName.textContent = photoData.name;
+    photoSize.textContent = fmtSize(photoData.size) + ' · ' + (photoData.type || 'image');
+    emptyView.style.display = 'none';
+    previewView.style.display = '';
+    photoZone.classList.add('has-file');
+    photoZone.classList.remove('photo-empty');
+  }
+
+  function readFile(file) {
+    setError('photo', '');
+    if (!file) return;
+    if (!/^image\/(jpeg|png)$/.test(file.type)) {
+      setError('photo', 'รองรับเฉพาะ JPG หรือ PNG เท่านั้นนะ'); return;
+    }
+    if (file.size > MAX_BYTES) {
+      setError('photo', 'ไฟล์ใหญ่เกิน 5 MB ลองรูปอื่นดู'); return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      photoData = { dataUrl: reader.result, name: file.name || 'photo', size: file.size, type: file.type };
+      showPreview();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('btn-upload').addEventListener('click', () => fileInput.click());
+  document.getElementById('btn-camera').addEventListener('click', openCamera);
+  fileInput.addEventListener('change', e => readFile(e.target.files[0]));
+  photoRemove.addEventListener('click', () => {
+    photoData = null; fileInput.value = ''; showPreview();
+  });
+
+  ['dragenter','dragover'].forEach(ev =>
+    photoZone.addEventListener(ev, e => { e.preventDefault(); photoZone.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev =>
+    photoZone.addEventListener(ev, e => { e.preventDefault(); photoZone.classList.remove('drag'); }));
+  photoZone.addEventListener('drop', e => {
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) readFile(file);
+  });
+
+  // ---- camera modal (real webcam via getUserMedia) ----
+  const camModal = document.getElementById('cam-modal');
+  const camVideo = document.getElementById('cam-video');
+  const camStage = document.getElementById('cam-stage');
+  const camErr = document.getElementById('cam-error');
+  const camActLive = document.getElementById('cam-actions-live');
+  const camActReview = document.getElementById('cam-actions-review');
+  let camStream = null;
+  let lastCaptureDataUrl = null;
+
+  async function openCamera() {
+    setError('photo', '');
+    camErr.classList.remove('show');
+    camActLive.style.display = '';
+    camActReview.style.display = 'none';
+    const oldImg = camStage.querySelector('img.preview');
+    if (oldImg) oldImg.remove();
+    camVideo.style.display = '';
+    camModal.classList.add('show');
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camErr.textContent = 'เบราว์เซอร์นี้ไม่รองรับการเปิดกล้อง — ใช้ Chrome / Edge / Firefox เวอร์ชันใหม่ หรือกดปุ่ม "อัปโหลด" แทน';
+      camErr.classList.add('show');
+      camActLive.style.display = 'none';
+      return;
+    }
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+        audio: false,
+      });
+      camVideo.srcObject = camStream;
+    } catch (err) {
+      let msg = 'เปิดกล้องไม่ได้';
+      if (err && err.name === 'NotAllowedError') {
+        msg = 'กล้องถูกบล็อก — กดไอคอน 🔒 ที่ url bar เพื่ออนุญาต แล้วลองใหม่';
+      } else if (err && err.name === 'NotFoundError') {
+        msg = 'ไม่เจอกล้องบนเครื่องนี้';
+      } else if (err && err.name === 'NotReadableError') {
+        msg = 'กล้องถูกแอปอื่นใช้อยู่ — ปิดแอปนั้นก่อนแล้วลองใหม่';
+      } else if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1' && location.protocol !== 'https:') {
+        msg = 'ต้องเปิดผ่าน http://localhost:8080/ หรือ https:// ถึงจะใช้กล้องได้';
+      } else if (err && err.message) {
+        msg += ': ' + err.message;
+      }
+      camErr.textContent = msg;
+      camErr.classList.add('show');
+      camActLive.style.display = 'none';
+    }
+  }
+
+  function stopCameraStream() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+  }
+
+  function closeCamera() {
+    stopCameraStream();
+    camModal.classList.remove('show');
+    const oldImg = camStage.querySelector('img.preview');
+    if (oldImg) oldImg.remove();
+    camVideo.style.display = '';
+  }
+
+  document.getElementById('cam-cancel').addEventListener('click', closeCamera);
+  document.getElementById('cam-retake').addEventListener('click', openCamera);
+
+  document.getElementById('cam-capture').addEventListener('click', () => {
+    if (!camVideo.videoWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = camVideo.videoWidth;
+    canvas.height = camVideo.videoHeight;
+    const ctx = canvas.getContext('2d');
+    // mirror to match preview orientation
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(camVideo, 0, 0, canvas.width, canvas.height);
+    lastCaptureDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+
+    // switch to review state
+    stopCameraStream();
+    camVideo.style.display = 'none';
+    let preview = camStage.querySelector('img.preview');
+    if (!preview) {
+      preview = document.createElement('img');
+      preview.className = 'preview';
+      camStage.appendChild(preview);
+    }
+    preview.src = lastCaptureDataUrl;
+    camActLive.style.display = 'none';
+    camActReview.style.display = '';
+  });
+
+  document.getElementById('cam-use').addEventListener('click', () => {
+    if (!lastCaptureDataUrl) return;
+    const approxBytes = Math.floor((lastCaptureDataUrl.length - 'data:image/jpeg;base64,'.length) * 3 / 4);
+    photoData = {
+      dataUrl: lastCaptureDataUrl,
+      name: 'webcam-' + new Date().toISOString().replace(/[:.]/g,'-').slice(0,19) + '.jpg',
+      size: approxBytes,
+      type: 'image/jpeg',
+    };
+    showPreview();
+    closeCamera();
+  });
+
+  camModal.addEventListener('click', e => { if (e.target === camModal) closeCamera(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && camModal.classList.contains('show')) closeCamera(); });
+
+  // ---- form behavior ----
+  ['name','email','phone'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      setError(id, ''); hideAlert();
+    });
+  });
+
+  function validate(data) {
+    let ok = true;
+    setError('name',''); setError('email',''); setError('phone',''); setError('photo','');
+    if (!data.name || data.name.trim().length < 2) {
+      setError('name', 'ใส่ชื่อสักหน่อย อย่างน้อย 2 ตัวอักษร'); ok = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '')) {
+      setError('email', 'รูปแบบ email ยังไม่ใช่นะ'); ok = false;
+    }
+    const digits = (data.phone || '').replace(/\D/g, '');
+    if (digits.length < 9 || digits.length > 15) {
+      setError('phone', 'เบอร์ดูแปลก ๆ ลองเช็คอีกที'); ok = false;
+    }
+    if (!photoData) {
+      setError('photo', 'อย่าลืมเพิ่มรูปด้วย'); ok = false;
+    }
+    return ok;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    hideAlert();
+    const data = {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+    };
+    if (!validate(data)) return;
+
+    submitBtn.disabled = true;
+    submitBtn.querySelector('span').textContent = 'กำลังส่ง...';
+
+    try {
+      const payload = Object.assign({}, data, { photo: photoData.dataUrl });
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error || 'ส่งไม่สำเร็จ');
+
+      formView.style.display = 'none';
+      successView.classList.add('show');
+      document.getElementById('success-msg').textContent =
+        'คุณคือคนที่ ' + out.position + ' ที่จองที่นั่ง ✦ เช็ค ' + data.email + ' บ่อย ๆ นะ';
+    } catch (err) {
+      const isNetwork = err && (err.name === 'TypeError' || /fetch|network|load failed/i.test(err.message || ''));
+      showAlert(isNetwork
+        ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ — เปิดหน้านี้ผ่าน http://localhost:8080/ (ไม่ใช่ไฟล์ในเครื่อง) แล้วลองใหม่นะ'
+        : (err.message || 'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'));
+      submitBtn.disabled = false;
+      submitBtn.querySelector('span').textContent = 'SECURE MY SPOT';
+    }
+  });
+
+  againBtn.addEventListener('click', () => {
+    form.reset();
+    photoData = null; showPreview();
+    successView.classList.remove('show');
+    formView.style.display = '';
+    submitBtn.disabled = false;
+    submitBtn.querySelector('span').textContent = 'SECURE MY SPOT';
+    hideAlert();
+    document.getElementById('name').focus();
+  });
+</script>
+</body>
+</html>

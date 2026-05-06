@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ADMIN ✦ รายชื่อลงทะเบียน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b14;
+    --ink: #f4f1ea;
+    --muted: #b9b3c7;
+    --hot: #ff2e88;
+    --lime: #c4ff3d;
+    --aqua: #6df0ff;
+    --violet: #8b5cf6;
+    --card: rgba(255,255,255,0.05);
+    --line: rgba(255,255,255,0.1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  .blob {
+    position: fixed; border-radius: 50%; filter: blur(120px);
+    opacity: 0.3; pointer-events: none; z-index: 0;
+  }
+  .blob.b1 { width: 500px; height: 500px; background: var(--violet); top: -150px; left: -150px;}
+  .blob.b2 { width: 400px; height: 400px; background: var(--aqua); bottom: -100px; right: -100px;}
+  .blob.b3 { width: 350px; height: 350px; background: var(--hot); top: 30%; right: 10%; opacity: 0.18; }
+
+  .wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 28px 24px 60px; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 22px; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--lime); box-shadow: 0 0 24px var(--lime);
+  }
+  .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nav-actions a, .nav-actions button {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+    color: var(--ink); text-decoration: none; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-actions a:hover, .nav-actions button:hover {
+    border-color: var(--lime); color: var(--lime);
+  }
+
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: clamp(40px, 6vw, 64px);
+    letter-spacing: -0.03em; line-height: 1; margin: 8px 0 6px;
+  }
+  h1 .grad {
+    background: linear-gradient(120deg, var(--lime), var(--aqua));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { color: var(--muted); margin-bottom: 28px; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; margin-bottom: 28px;
+  }
+  @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+  .stat {
+    background: var(--card); border: 1px solid var(--line);
+    backdrop-filter: blur(20px);
+    border-radius: 20px; padding: 22px;
+  }
+  .stat .label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .stat .num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 44px; letter-spacing: -0.03em;
+  }
+  .stat.hot .num { color: var(--hot); }
+  .stat.lime .num { color: var(--lime); }
+  .stat.aqua .num { color: var(--aqua); }
+
+  .toolbar {
+    display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .search {
+    flex: 1; min-width: 220px;
+    padding: 14px 18px;
+    background: rgba(0,0,0,0.35);
+    border: 1.5px solid var(--line);
+    border-radius: 14px; color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif; font-size: 15px;
+    outline: none; transition: all 0.2s;
+  }
+  .search::placeholder { color: rgba(185,179,199,0.5); }
+  .search:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 4px rgba(196,255,61,0.12);
+  }
+
+  .table-wrap {
+    background: var(--card); border: 1px solid var(--line);
+    backdrop-filter: blur(20px);
+    border-radius: 20px; overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left; padding: 16px 20px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    background: rgba(0,0,0,0.2);
+  }
+  tbody td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px; vertical-align: middle;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background 0.15s; }
+  tbody tr:hover { background: rgba(255,255,255,0.03); }
+  td.idx {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted); width: 60px;
+  }
+  td.photo { width: 70px; }
+  td.photo img {
+    width: 48px; height: 48px; object-fit: cover; border-radius: 10px;
+    border: 2px solid var(--lime);
+    box-shadow: 0 4px 14px rgba(196,255,61,0.25);
+    cursor: pointer; transition: transform 0.15s;
+  }
+  td.photo img:hover { transform: scale(1.1); }
+  td.photo .nopic {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: rgba(255,255,255,0.04); border: 1px dashed var(--line);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 18px;
+  }
+  td.name { font-weight: 500; }
+  td.email { color: var(--aqua); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+  td.phone { color: var(--lime); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+  td.time {
+    color: var(--muted); font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; width: 180px;
+  }
+
+  .empty {
+    padding: 60px 20px; text-align: center; color: var(--muted);
+  }
+  .empty .big {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 36px; color: var(--ink); margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(11,11,20,0.92); backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center;
+    padding: 30px;
+  }
+  .lightbox.show { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 86vh; border-radius: 16px;
+    border: 2px solid var(--lime);
+    box-shadow: 0 20px 60px rgba(196,255,61,0.3), 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .lightbox .close {
+    position: absolute; top: 24px; right: 28px;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--line);
+    color: var(--ink); width: 44px; height: 44px; border-radius: 50%;
+    cursor: pointer; font-size: 22px;
+    transition: all 0.15s;
+  }
+  .lightbox .close:hover { border-color: var(--hot); color: var(--hot); }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="dot"></span> THE / DROP &nbsp;<span style="color:var(--muted);font-weight:500;font-size:14px;font-family:'IBM Plex Mono',monospace;">/ admin</span></div>
+      <div class="nav-actions">
+        <a href="/">← form</a>
+        <button id="export-btn">⬇ export CSV</button>
+        <button id="refresh-btn">↻ refresh</button>
+      </div>
+    </nav>
+
+    <h1><span class="grad">รายชื่อ</span> คนลงทะเบียน</h1>
+    <p class="subtitle">หลังบ้านสำหรับดูใครจองคิวไว้บ้าง · อัปเดตแบบ real-time</p>
+
+    <div class="stats">
+      <div class="stat lime">
+        <div class="label">Total signups</div>
+        <div class="num" id="stat-total">0</div>
+      </div>
+      <div class="stat aqua">
+        <div class="label">Today</div>
+        <div class="num" id="stat-today">0</div>
+      </div>
+      <div class="stat hot">
+        <div class="label">Last hour</div>
+        <div class="num" id="stat-hour">0</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="search" id="search" placeholder="ค้นหาชื่อ / email / เบอร์..." />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>รูป</th>
+            <th>ชื่อ</th>
+            <th>Email</th>
+            <th>เบอร์โทร</th>
+            <th>ลงทะเบียนเมื่อ</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">
+        <div class="big">ยังไม่มีคนลงทะเบียน</div>
+        <div>เปิด <a href="/" style="color:var(--lime)">หน้าฟอร์ม</a> แล้วลองส่งดู</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close" id="lightbox-close">×</button>
+    <img id="lightbox-img" alt="" />
+  </div>
+
+<script>
+  let allRows = [];
+
+  function fmtTime(iso) {
+    const d = new Date(iso);
+    return d.toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function render(filter = '') {
+    const tbody = document.getElementById('rows');
+    const empty = document.getElementById('empty');
+    const q = filter.trim().toLowerCase();
+    const filtered = q
+      ? allRows.filter(r =>
+          r.name.toLowerCase().includes(q) ||
+          r.email.toLowerCase().includes(q) ||
+          r.phone.toLowerCase().includes(q))
+      : allRows;
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '';
+      empty.style.display = 'block';
+      empty.querySelector('.big').textContent = allRows.length > 0 ? 'ไม่เจอที่ตรงกัน' : 'ยังไม่มีคนลงทะเบียน';
+      return;
+    }
+    empty.style.display = 'none';
+    tbody.innerHTML = filtered.map(r => {
+      const idx = allRows.indexOf(r) + 1;
+      const photoCell = r.photoUrl
+        ? `<img src="${escapeHtml(r.photoUrl)}" alt="" data-full="${escapeHtml(r.photoUrl)}" loading="lazy"/>`
+        : `<div class="nopic">—</div>`;
+      return `
+        <tr>
+          <td class="idx">${String(idx).padStart(3, '0')}</td>
+          <td class="photo">${photoCell}</td>
+          <td class="name">${escapeHtml(r.name)}</td>
+          <td class="email">${escapeHtml(r.email)}</td>
+          <td class="phone">${escapeHtml(r.phone)}</td>
+          <td class="time">${fmtTime(r.createdAt)}</td>
+        </tr>`;
+    }).join('');
+  }
+
+  function updateStats() {
+    document.getElementById('stat-total').textContent = allRows.length;
+    const now = Date.now();
+    const dayStart = new Date(); dayStart.setHours(0,0,0,0);
+    const today = allRows.filter(r => new Date(r.createdAt) >= dayStart).length;
+    const hour = allRows.filter(r => now - new Date(r.createdAt).getTime() <= 3600 * 1000).length;
+    document.getElementById('stat-today').textContent = today;
+    document.getElementById('stat-hour').textContent = hour;
+  }
+
+  async function load() {
+    const res = await fetch('/api/registrations');
+    const data = await res.json();
+    allRows = (data.items || []).slice().reverse();
+    updateStats();
+    render(document.getElementById('search').value);
+  }
+
+  document.getElementById('search').addEventListener('input', e => render(e.target.value));
+  document.getElementById('refresh-btn').addEventListener('click', load);
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const header = ['name','email','phone','photoUrl','createdAt'];
+    const csv = [header.join(',')]
+      .concat(allRows.map(r => header.map(k => `"${String(r[k]||'').replace(/"/g,'""')}"`).join(',')))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `registrations-${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.getElementById('rows').addEventListener('click', e => {
+    const img = e.target.closest('img[data-full]');
+    if (!img) return;
+    lightboxImg.src = img.getAttribute('data-full');
+    lightbox.classList.add('show');
+  });
+  document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('show'));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('show'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('show'); });
+
+  load();
+  setInterval(load, 5000);
+</script>
+</body>
+</html>
